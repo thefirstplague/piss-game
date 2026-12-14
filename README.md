@@ -1,6 +1,6 @@
 # piss-game
 
-A small Java (Swing) arcade game. Aim with the mouse, hit GO to start the stream and STOP to cut it, and fill the target before your Patience runs out. Each level changes the target, obstacles and stats.
+A Java (Swing) arcade game. Aim with the mouse, hold left click to go, and fill the target before your Patience or Bladder runs out.
 
 ## Run
 
@@ -11,13 +11,17 @@ javac -d out src/*.java
 java -cp out Main
 ```
 
+Or run `dist/PissGame.jar` with `java -jar dist/PissGame.jar`.
+
 ## Controls
 
-- Move the mouse to aim the arrow.
-- Click the GO/STOP button, or press Space/Enter, to start or stop the stream.
-- Click anywhere on the overlay to continue after a win or loss.
+- Mouse: aim the arrow.
+- Hold left click (or Space): go.
+- Esc: pause menu (Resume, Restart, Level Select, Main Menu).
 
-## Rules
+## Game
 
-- Patience drains over time and faster when you miss. At 0 you lose a life. 3 lives.
-- Fill the yellow bar by hitting the target.
+- Title screen with a male or female character.
+- 12 levels across 4 settings (bathroom, night forest, desert, city alley). Later levels add smaller and moving targets, walls, wind and a shakier stream.
+- Patience drains over time and faster when you miss. Bladder is limited. Run out of either and you lose a life (3 per level).
+- Beat a level to unlock the next. Progress is saved.
