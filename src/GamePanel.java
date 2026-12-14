@@ -30,6 +30,7 @@ public class GamePanel extends JPanel {
     double phase, patience, emitAcc, time;
     int hits;
     long last;
+    double mouseAngle = 45;
 
     public GamePanel() {
         setPreferredSize(new Dimension(Level.W, Level.H));
@@ -38,6 +39,11 @@ public class GamePanel extends JPanel {
         addMouseListener(new MouseAdapter() {
             @Override public void mousePressed(MouseEvent e) { click(e.getPoint()); }
         });
+        MouseMotionAdapter mm = new MouseMotionAdapter() {
+            @Override public void mouseMoved(MouseEvent e) { aimAt(e.getPoint()); }
+            @Override public void mouseDragged(MouseEvent e) { aimAt(e.getPoint()); }
+        };
+        addMouseMotionListener(mm);
         addKeyListener(new KeyAdapter() {
             @Override public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_SPACE || e.getKeyCode() == KeyEvent.VK_ENTER) click(null);
@@ -71,8 +77,16 @@ public class GamePanel extends JPanel {
 
     // ---- simulation ----
 
+    void aimAt(Point p) {
+        Point2D.Double o = origin();
+        double a = Math.toDegrees(Math.atan2(o.y - p.y, p.x - o.x));
+        mouseAngle = Math.max(0, Math.min(90, a));
+    }
+
+    /** Mouse direction plus a small tremble; lower concentration trembles more. */
     double aimAngle() {
-        return level.centerAngle + level.amp * Math.sin(phase);
+        double a = mouseAngle + 2.5 / level.concentration * Math.sin(phase * 3);
+        return Math.max(0, Math.min(90, a));
     }
 
     Point2D.Double origin() {

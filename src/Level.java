@@ -13,18 +13,18 @@ public class Level {
     public Rectangle2D.Double target;    // toilet bowl or bush
     public final List<Rectangle2D.Double> solids = new ArrayList<>();
     public double speed;                 // stream launch speed (px/s)
-    public double concentration;         // higher = slower, easier aim sway
+    public double concentration;         // higher = steadier aim
     public double disposition;           // higher = shakier stream
-    public double centerAngle, amp;      // aim sway, degrees
+    public double centerAngle, amp;      // unused now (aim is mouse-driven)
     public int goal;                     // droplets needed in target
 
     public Level(int index) { this.index = index; }
 
     public double pressure() { return speed / 240.0; }
 
-    /** True if some aim angle inside the sway range lands in the target. */
+    /** True if some aim angle between 0 and 90 degrees lands in the target. */
     public boolean reachable() {
-        for (double ang = centerAngle - amp; ang <= centerAngle + amp; ang += 1) {
+        for (double ang = 0; ang <= 90; ang += 1) {
             double x = figX + 26, y = figY - 72, a = Math.toRadians(ang);
             double vx = Math.cos(a) * speed, vy = -Math.sin(a) * speed;
             for (double t = 0; t < 5; t += 0.002) {
